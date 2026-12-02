@@ -1,0 +1,35 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Star Shard Salvage</title>
+<style>
+  html, body { margin: 0; height: 100%; overflow: hidden; background: #070b16; }
+  #game { position: fixed; inset: 0; width: 100%; height: 100%; display: block; touch-action: none; }
+  /* Read aloud, never shown: the status line screen readers announce. */
+  #status { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); white-space: nowrap; }
+  #controls { display: none; }
+  @media (pointer: coarse) {
+    #controls:not([hidden]) { position: fixed; inset: auto 10px max(8px, env(safe-area-inset-bottom)); display: flex; align-items: center; gap: 6px; pointer-events: none; }
+    #controls button { pointer-events: auto; touch-action: none; user-select: none; color: white; background: #12291eeb; border: 1px solid #aec6ac; border-radius: 9px; min-width: 46px; height: 46px; font: bold 16px system-ui; }
+    #controls button:active { background: #41634e; }
+    #controls [data-drive="fire"] { margin-left: auto; background: #4a2b12eb; border-color: #ffd75e; }
+    #controls [data-drive="up"] { margin-left: 6px; }
+  }
+</style>
+</head>
+<body>
+<canvas id="game" aria-label="Star Shard Salvage: fly the salvage drone, catch falling star shards, dodge or blast the rocks"></canvas>
+<p id="status" role="status" aria-live="polite"></p>
+<div id="controls" role="group" aria-label="Flying controls">
+  <button data-drive="left" aria-label="Fly left">←</button>
+  <button data-drive="right" aria-label="Fly right">→</button>
+  <button data-drive="up" aria-label="Fly up">↑</button>
+  <button data-drive="down" aria-label="Fly down">↓</button>
+  <button data-drive="pause" aria-label="Pause">Ⅱ</button>
+  <button data-drive="fire" aria-label="Fire bolt">FIRE</button>
+</div>
+<script type="module" src="./src/main.js"></script>
+</body>
+</html>
